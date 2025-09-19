@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - StudentRooms</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2><i class="fas fa-home"></i> StudentRooms</h2>
+                </div>
+                <div class="nav-menu">
+                    <span class="user-info" id="studentInfo">Welcome, Student</span>
+                    <a href="#" class="nav-link profile-link" id="profileLink" style="display: none;">Profile</a>
+                    <button class="logout-btn" id="logoutBtn" style="display: none;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="student-main">
+        <!-- Login/Signup Section -->
+        <section class="auth-section" id="authSection">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="loginTab">Login</button>
+                    <button class="auth-tab" id="signupTab">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form class="auth-form" id="loginForm">
+                    <h2>Student Login</h2>
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                </form>
+
+                <!-- Signup Form -->
+                <form class="auth-form hidden" id="signupForm">
+                    <h2>Student Registration</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="signupName" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="number" id="signupAge" placeholder="Age" min="16" max="35" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <select id="signupGender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="preferredCity" placeholder="Preferred City" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="signupEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="signupPassword" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign Up</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard-section hidden" id="dashboardSection">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h1>Find Your Perfect Room</h1>
+                </div>
+
+                <!-- Search Form -->
+                <div class="search-section">
+                    <form class="search-form" id="searchForm">
+                        <div class="search-row">
+                            <div class="form-group">
+                                <label for="searchCity">City/Area</label>
+                                <input type="text" id="searchCity" placeholder="e.g., Mumbai, Andheri">
+                            </div>
+                            <div class="form-group">
+                                <label for="searchRoomType">Room Type</label>
+                                <select id="searchRoomType">
+                                    <option value="">All Types</option>
+                                    <option value="1RK">1 RK</option>
+                                    <option value="1BHK">1 BHK</option>
+                                    <option value="2BHK">2 BHK</option>
+                                    <option value="PG">PG</option>
+                                    <option value="Hostel">Hostel</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="search-row">
+                            <div class="form-group">
+                                <label for="minPrice">Min Price (₹)</label>
+                                <div class="range-input-container">
+                                    <input type="range" id="minPriceRange" min="1000" max="50000" step="500" value="1000" class="range-slider">
+                                    <input type="number" id="minPrice" min="1000" max="50000" placeholder="1000" class="range-number-input">
+                                    <div class="range-labels">
+                                        <span class="range-min">₹1,000</span>
+                                        <span class="range-max">₹50,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="maxPrice">Max Price (₹)</label>
+                                <div class="range-input-container">
+                                    <input type="range" id="maxPriceRange" min="5000" max="100000" step="500" value="100000" class="range-slider">
+                                    <input type="number" id="maxPrice" min="5000" max="100000" placeholder="100000" class="range-number-input">
+                                    <div class="range-labels">
+                                        <span class="range-min">₹5,000</span>
+                                        <span class="range-max">₹1,00,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="search-row">
+                            <div class="form-group">
+                                <label for="genderPreference">Gender Preference</label>
+                                <select id="genderPreference">
+                                    <option value="">Any</option>
+                                    <option value="Boys Only">Boys Only</option>
+                                    <option value="Girls Only">Girls Only</option>
+                                    <option value="Family">Family</option>
+                                    <option value="Students">Students</option>
+                                    <option value="Bachelors">Bachelors</option>
+                                </select>
+                            </div>
+                            <div class="form-group search-btn-group">
+                                <button type="submit" class="search-btn">
+                                    <i class="fas fa-search"></i>
+                                    Search Rooms
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Quick Filters -->
+                <div class="filters-section">
+                    <h3>Quick Filters</h3>
+                    <div class="filter-tags">
+                        <button class="filter-tag" data-filter="verified">Verified Only</button>
+                        <button class="filter-tag" data-filter="immediate">Immediate Available</button>
+                        <button class="filter-tag" data-filter="students">For Students</button>
+                        <button class="filter-tag" data-filter="pg">PG Only</button>
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div class="results-section">
+                    <div class="results-header">
+                        <h2>Available Rooms</h2>
+                        <div class="results-count" id="resultsCount">0 rooms found</div>
+                    </div>
+                    
+                    <div class="results-grid" id="resultsGrid">
+                        <div class="empty-state" id="emptyResults">
+                            <i class="fas fa-search"></i>
+                            <p>No rooms found matching your criteria</p>
+                            <p>Try adjusting your search filters</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Favorites Section -->
+                <div class="favorites-section">
+                    <h2>
+                        <i class="fas fa-heart"></i>
+                        Your Favorites
+                    </h2>
+                    <div class="favorites-grid" id="favoritesGrid">
+                        <div class="empty-state">
+                            <i class="fas fa-heart"></i>
+                            <p>No favorites yet</p>
+                            <p>Save rooms you like to see them here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Room Details Modal -->
+        <div class="modal hidden" id="roomDetailsModal">
+            <div class="modal-content room-details">
+                <div class="modal-header">
+                    <h2 id="roomTitle">Room Details</h2>
+                    <button class="close-btn" id="closeRoomModal">&times;</button>
+                </div>
+                <div class="room-details-content" id="roomDetailsContent">
+                    <!-- Room details will be populated here -->
+                </div>
+                <div class="room-actions">
+                    <button class="btn-secondary" id="saveToFavorites">
+                        <i class="fas fa-heart"></i> Save to Favorites
+                    </button>
+                    <button class="btn-primary" id="requestToJoin">
+                        <i class="fas fa-users"></i> Request to Join Group
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Group Chat Modal -->
+        <div class="modal hidden" id="groupChatModal">
+            <div class="modal-content chat-modal">
+                <div class="modal-header">
+                    <h2 id="chatTitle">Group Chat</h2>
+                    <button class="close-btn" id="closeChatModal">&times;</button>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be populated here -->
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="Type a message...">
+                        <button id="sendMessageBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Profile Section -->
+    <section class="profile-section hidden" id="profileSection">
+        <div class="profile-container">
+            <div class="profile-header">
+                <button class="btn back-btn" id="backToDashboardBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <h1>Student Profile</h1>
+                <button class="btn btn-secondary" id="editProfileBtn">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+            </div>
+            
+            <div class="profile-content">
+                <div class="profile-info-card">
+                    <h3>Personal Information</h3>
+                    <div class="profile-info" id="profileInfo">
+                        <!-- Profile information will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="profile-stats-card">
+                    <h3>Activity</h3>
+                    <div class="stats-grid" id="studentStats">
+                        <!-- Statistics will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal hidden" id="editProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button class="close-btn" id="closeEditProfileModal">&times;</button>
+            </div>
+            <form class="profile-form" id="profileForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileAge">Age</label>
+                        <input type="number" id="profileAge" min="16" max="35" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profileGender">Gender</label>
+                        <select id="profileGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileCity">Preferred City</label>
+                        <input type="text" id="profileCity" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="profileEmail">Email</label>
+                    <input type="email" id="profileEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="profileBio">Bio</label>
+                    <textarea id="profileBio" rows="3" placeholder="Tell us about yourself"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelProfileEdit">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/student.js"></script>
+    <script src="js/demo-data.js"></script>
+</body>
+</html>

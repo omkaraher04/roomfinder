@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard - StudentRooms</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2><i class="fas fa-home"></i> StudentRooms</h2>
+                </div>
+                <div class="nav-menu">
+                    <span class="user-info" id="ownerInfo">Welcome, Owner</span>
+                    <a href="#" class="nav-link profile-link" id="profileLink" style="display: none;">Profile</a>
+                    <button class="logout-btn" id="logoutBtn" style="display: none;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="owner-main">
+        <!-- Login/Signup Section -->
+        <section class="auth-section" id="authSection">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="loginTab">Login</button>
+                    <button class="auth-tab" id="signupTab">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form class="auth-form" id="loginForm">
+                    <h2>Owner Login</h2>
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                </form>
+
+                <!-- Signup Form -->
+                <form class="auth-form hidden" id="signupForm">
+                    <h2>Owner Registration</h2>
+                    <div class="form-group">
+                        <input type="text" id="signupName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="signupEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="signupPhone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="signupPassword" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign Up</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard-section hidden" id="dashboardSection">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h1>Owner Dashboard</h1>
+                    <div class="verification-status" id="verificationStatus">
+                        <i class="fas fa-clock"></i>
+                        <span>Verification Pending</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-actions">
+                    <button class="action-btn add-room-btn" id="addRoomBtn">
+                        <i class="fas fa-plus"></i>
+                        Add Room
+                    </button>
+                    <button class="action-btn verify-btn" id="verifyBtn">
+                        <i class="fas fa-shield-alt"></i>
+                        Complete Verification
+                    </button>
+                </div>
+
+                <div class="rooms-section">
+                    <h2>Your Listings</h2>
+                    <div class="rooms-grid" id="roomsGrid">
+                        <div class="empty-state" id="emptyState">
+                            <i class="fas fa-home"></i>
+                            <p>No rooms listed yet</p>
+                            <button class="btn" onclick="showAddRoomForm()">Add Your First Room</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Join Requests Section -->
+                <div class="requests-section">
+                    <h2>Join Requests</h2>
+                    <div class="requests-list" id="requestsList">
+                        <div class="empty-state">
+                            <i class="fas fa-users"></i>
+                            <p>No join requests yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section class="profile-section hidden" id="profileSection">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <button class="btn back-btn" id="backToDashboardBtn">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </button>
+                    <h1>Owner Profile</h1>
+                    <button class="btn btn-secondary" id="editProfileBtn">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="profile-info-card">
+                        <h3>Personal Information</h3>
+                        <div class="profile-info" id="profileInfo">
+                            <!-- Profile information will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats-card">
+                        <h3>Statistics</h3>
+                        <div class="stats-grid" id="ownerStats">
+                            <!-- Statistics will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Room Modal -->
+        <div class="modal hidden" id="addRoomModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add New Room</h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <form class="room-form" id="roomForm">
+                    <!-- Basic Information Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-home"></i> 
+                            Basic Information
+                        </h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="roomType">Room Type</label>
+                                <select id="roomType" required>
+                                    <option value="">Select Room Type</option>
+                                    <option value="1RK">1 RK</option>
+                                    <option value="1BHK">1 BHK</option>
+                                    <option value="2BHK">2 BHK</option>
+                                    <option value="PG">PG</option>
+                                    <option value="Hostel">Hostel</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="availableSeats">Available Seats</label>
+                                <input type="number" id="availableSeats" min="1" max="10" placeholder="e.g., 2" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-rupee-sign"></i> 
+                            Pricing Details
+                        </h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rent">Monthly Rent (₹)</label>
+                                <div class="range-input-container">
+                                    <input type="range" id="rentRange" min="1000" max="100000" step="500" value="15000" class="range-slider">
+                                    <input type="number" id="rent" min="1000" max="100000" placeholder="e.g., 15000" required class="range-number-input">
+                                    <div class="range-labels">
+                                        <span class="range-min">₹1,000</span>
+                                        <span class="range-max">₹1,00,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="depositPerPerson">Deposit Per Person (₹)</label>
+                                <div class="range-input-container">
+                                    <input type="range" id="depositRange" min="0" max="50000" step="250" value="5000" class="range-slider">
+                                    <input type="number" id="depositPerPerson" min="0" max="50000" placeholder="e.g., 5000" required class="range-number-input">
+                                    <div class="range-labels">
+                                        <span class="range-min">₹0</span>
+                                        <span class="range-max">₹50,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-map-marker-alt"></i> 
+                            Location Details
+                        </h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" placeholder="e.g., Mumbai" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Area/Location</label>
+                                <input type="text" id="location" placeholder="e.g., Andheri West" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Target & Description Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-users"></i> 
+                            Target Audience & Description
+                        </h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="forWhom">For Whom</label>
+                                <select id="forWhom" required>
+                                    <option value="">Select Target</option>
+                                    <option value="Students">Students</option>
+                                    <option value="Bachelors">Bachelors</option>
+                                    <option value="Family">Family</option>
+                                    <option value="Girls Only">Girls Only</option>
+                                    <option value="Boys Only">Boys Only</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="description">Property Description</label>
+                            <textarea id="description" placeholder="Describe your property, amenities, rules, etc." rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Amenities Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-star"></i> 
+                            Amenities & Features
+                        </h3>
+                        <div class="form-group full-width">
+                            <label for="amenities">Available Amenities</label>
+                            <div class="amenities-grid">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="amenities" value="WiFi"> 
+                                    <i class="fas fa-wifi"></i>
+                                    WiFi
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="amenities" value="AC"> 
+                                    <i class="fas fa-snowflake"></i>
+                                    AC
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="amenities" value="Parking"> 
+                                    <i class="fas fa-car"></i>
+                                    Parking
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="amenities" value="Kitchen"> 
+                                    <i class="fas fa-utensils"></i>
+                                    Kitchen
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="amenities" value="Laundry"> 
+                                    <i class="fas fa-tshirt"></i>
+                                    Laundry
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="amenities" value="Security"> 
+                                    <i class="fas fa-shield-alt"></i>
+                                    Security
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Media Upload Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-camera"></i> 
+                            Property Media
+                        </h3>
+                        <div class="form-group full-width">
+                            <div class="upload-section">
+                                <!-- Main Property Photo -->
+                                <div class="upload-group primary-upload">
+                                    <h4><i class="fas fa-camera"></i> Main Property Photo</h4>
+                                    <p class="upload-description">Upload a high-quality photo that showcases your property best</p>
+                                    <div class="file-upload">
+                                        <input type="file" id="mainPhoto" accept="image/*" required>
+                                        <label for="mainPhoto" class="file-label main-photo-label">
+                                            <i class="fas fa-image"></i>
+                                            Upload Main Photo
+                                        </label>
+                                    </div>
+                                    <div class="photo-preview" id="mainPhotoPreview"></div>
+                                </div>
+
+                                <!-- Additional Photos -->
+                                <div class="upload-group secondary-upload">
+                                    <h4><i class="fas fa-images"></i> Additional Photos (Optional)</h4>
+                                    <p class="upload-description">Upload multiple photos of different rooms, amenities, and views</p>
+                                    <div class="file-upload">
+                                        <input type="file" id="additionalPhotos" multiple accept="image/*">
+                                        <label for="additionalPhotos" class="file-label">
+                                            <i class="fas fa-camera"></i>
+                                            Upload Additional Photos
+                                        </label>
+                                    </div>
+                                    <div class="photo-preview" id="additionalPhotosPreview"></div>
+                                </div>
+
+                                <!-- Room Video -->
+                                <div class="upload-group video-upload">
+                                    <h4><i class="fas fa-video"></i> Room Video Tour (Optional)</h4>
+                                    <p class="upload-description">Upload a video tour of your property (Max: 50MB, MP4 format recommended)</p>
+                                    <div class="file-upload">
+                                        <input type="file" id="roomVideo" accept="video/*">
+                                        <label for="roomVideo" class="file-label video-label">
+                                            <i class="fas fa-video"></i>
+                                            Upload Video Tour
+                                        </label>
+                                    </div>
+                                    <div class="video-preview" id="videoPreview"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Room</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Verification Modal -->
+        <div class="modal hidden" id="verificationModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Complete Verification</h2>
+                    <button class="close-btn" id="closeVerificationModal">&times;</button>
+                </div>
+                <div class="verification-steps">
+                    <div class="step">
+                        <h3><i class="fas fa-phone"></i> Phone Verification</h3>
+                        <div class="verification-form">
+                            <input type="tel" id="verificationPhone" placeholder="Enter phone number">
+                            <button class="btn" id="sendOtpBtn">Send OTP</button>
+                        </div>
+                        <div class="otp-form hidden" id="otpForm">
+                            <input type="text" id="otpCode" placeholder="Enter OTP" maxlength="6">
+                            <button class="btn" id="verifyOtpBtn">Verify OTP</button>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <h3><i class="fas fa-id-card"></i> Document Verification</h3>
+                        <div class="file-upload">
+                            <input type="file" id="idProof" accept="image/*,.pdf">
+                            <label for="idProof" class="file-label">Upload ID Proof</label>
+                        </div>
+                        <div class="file-upload">
+                            <input type="file" id="utilityBill" accept="image/*,.pdf">
+                            <label for="utilityBill" class="file-label">Upload Utility Bill</label>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary" id="submitVerificationBtn">Submit for Approval</button>
+            </div>
+        </div>
+
+        <!-- Edit Profile Modal -->
+        <div class="modal hidden" id="editProfileModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Edit Profile</h2>
+                    <button class="close-btn" id="closeEditProfileModal">&times;</button>
+                </div>
+                <form class="profile-form" id="profileForm">
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profilePhone">Phone Number</label>
+                        <input type="tel" id="profilePhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileAddress">Address</label>
+                        <textarea id="profileAddress" rows="3" placeholder="Enter your address"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelProfileEdit">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/owner.js"></script>
+    <script src="js/demo-data.js"></script>
+</body>
+</html>
